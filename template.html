@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANDA HSK Open · Góc học tiếng Trung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#222c2b;font:16px/1.55 system-ui,sans-serif}main{width:min(880px,92%);margin:auto}
+header,nav,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:24px 0}strong{font-size:19px;letter-spacing:-.6px}small,footer{font-size:13px;color:#53645f}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.16;letter-spacing:-1.5px;margin:32px 0 10px}p{margin:0 0 20px;color:#55605f}
+nav{margin:30px 0 14px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #dedfd8;border-radius:12px;background:white;padding:11px 16px;font-weight:600}button:hover{border-color:#c84b17}button[aria-pressed=true],.primary{background:#213633;color:white;border-color:#213633}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ef793a;outline-offset:3px}
+section{padding:clamp(17px,4vw,36px);background:white;border-radius:24px;border:1px solid #e7e3da;box-shadow:0 8px 28px #38280407}
+input,textarea{border:1px solid #c6ceca;border-radius:12px;padding:14px;width:100%;margin:10px 0 16px}textarea{font:15px/1.8 monospace;tab-size:10}label{font-weight:650}
+.answer{padding:24px;background:#fff2e5;color:#a13b12;border-radius:16px;margin:24px 0 12px;overflow-wrap:anywhere}output{display:block;font-size:clamp(26px,5vw,42px);font-weight:650;white-space:pre-wrap}
+#word{font:700 64px/1.5 "Noto Sans CJK SC",sans-serif}#card{text-align:center}#card .row{justify-content:center}#status,#details{white-space:pre-line;overflow-wrap:anywhere;margin:16px 0}#details{color:#a13b12;font-size:22px}#card button{margin-bottom:6px}
+[hidden]{display:none!important}em{color:#be4819;font-style:normal}svg{vertical-align:middle;margin-right:8px}
+@media(max-width:550px){nav{gap:5px}nav button{flex:1;font-size:14px;padding:10px 4px}header small{display:none}.row button{font-size:14px;padding:10px}}
+</style>
+<main>
+<header><strong><svg width="46" height="44" viewBox="0 0 48 44" aria-hidden="true"><g fill="#213633"><circle cx="10" cy="11" r="9"/><circle cx="38" cy="11" r="9"/><ellipse cx="24" cy="24" rx="21" ry="17" fill="white" stroke="#213633" stroke-width="2"/><ellipse cx="15" cy="23" rx="6" ry="7"/><ellipse cx="33" cy="23" rx="6" ry="7"/><circle cx="17" cy="22" r="2" fill="white"/><circle cx="31" cy="22" r="2" fill="white"/><path d="M20 29Q24 26 28 29Q24 35 20 29" fill="#e65c20"/></g></svg>PANDA HSK <em>Open</em></strong><small>● &nbsp;Chạy ngoại tuyến</small></header>
+<h1>Góc học tiếng Trung</h1><p>Chuyển dấu, kiểm tra từ vựng và ôn tập theo lịch FSRS.</p>
+<nav aria-label="Công cụ"><button aria-pressed="true">Pinyin</button><button aria-pressed="false">Từ vựng</button><button aria-pressed="false">Thẻ ôn tập</button></nav>
+<section>
+<label for="source">Pinyin có số thanh</label>
+<input id="source" value="ni3 hao3, peng2 you5!" maxlength="1500" spellcheck="false">
+<div class="row"><small>Thử nhanh</small><button>nv3 er2</button><button>xue2 xi2</button><button>liu2 shui3</button></div>
+<div class="answer">Kết quả<output id="target" for="source"></output></div>
+<small>Dùng v hoặc u: cho ü. Thanh nhẹ dùng 0 hoặc 5. Công cụ đặt dấu theo quy tắc, chưa kiểm tra chính tả.</small>
+</section>
+<section hidden>
+<label for="list">Chữ Hán · Pinyin dạng số · Nghĩa tiếng Việt</label>
+<p>Dán ba cột từ Excel, không kèm tiêu đề. Mỗi dòng là một thẻ.</p>
+<textarea rows="7" id="list" maxlength="50000" spellcheck="false"></textarea>
+<div class="row"><button id="check" class="primary">Kiểm tra</button><button id="restore">Điền mẫu</button><button id="use">Tạo bộ thẻ</button></div>
+<div id="status" role="status"></div>
+<small>Kiểm tra định dạng và dòng trùng. Hãy tự đối chiếu cách đọc và nghĩa của từ.</small></section>
+<section hidden id="card"><small id="count"></small><div id="word" lang="zh-Hans"></div><div id="details" aria-live="polite"></div>
+<button id="show" class="primary">Xem đáp án</button>
+<div class="row" id="grades" hidden><button>Quên</button><button>Khó</button><button>Nhớ</button><button>Dễ</button></div>
+<p id="feedback" role="status"></p><button id="reset">Học lại từ đầu</button></section>
+<footer>Phiên học chỉ lưu trong bộ nhớ của tab. Tải lại sẽ đặt lại dữ liệu.<span>v0.1.0 · FSRS</span></footer>
+</main>
+<!--APP-->
+</html>
